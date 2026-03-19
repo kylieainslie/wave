@@ -1,0 +1,89 @@
+---
+title: "Survival Models for Waning"
+author: ""
+date: last-modified
+format:
+  html:
+    toc: true
+    toc-depth: 3
+vignette: >
+  %\VignetteIndexEntry{Survival Models for Waning}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Overview
+
+Survival analysis provides a natural framework for estimating time-varying
+vaccine effectiveness. This vignette reviews Cox-based approaches,
+parametric survival models, and smoothing methods as applied to waning
+immunity estimation.
+
+---
+
+## The counting-process formulation
+
+### From cohort data to counting-process format
+
+### Time-varying covariates and the Cox model
+
+### Baseline hazard and partial likelihood
+
+---
+
+## Step-function VE
+
+### Defining post-vaccination time intervals
+
+### Fitting piecewise-constant VE models
+
+### Interval selection and sensitivity
+
+---
+
+## Smooth VE trajectories
+
+### Spline parameterisation of VE(t)
+
+### Penalised regression splines
+
+### Degrees of freedom selection
+
+---
+
+## Parametric waning models
+
+### Exponential waning
+
+### Power-law and other flexible parametric forms
+
+### Identifiability and parameter interpretation
+
+---
+
+## The test-negative design
+
+### Rationale and efficiency gains
+
+### Conditional logistic regression formulation
+
+### Time-varying VE in TND data
+
+---
+
+## Addressing depletion of susceptibles
+
+### Frailty models
+
+### Inverse-probability weighting approaches
+
+---
+
+## `wave` implementation
+
+```{r}
+#| eval: false
+# fit_timevarying_ve(data, vacc_time = "t_vacc", event = "event")
+```
+
+<!-- Expand once fit_timevarying_ve() is implemented -->

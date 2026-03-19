@@ -1,0 +1,11 @@
+^LICENSE\.md$
+^wave\.Rproj$
+^\.Rproj\.user$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^dev$
+^README\.Rmd$
+^\.github$
+^\.gitignore$
+^NEWS\.md$

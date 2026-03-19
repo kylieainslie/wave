@@ -1,0 +1,8 @@
+bibentry(
+  bibtype  = "Manual",
+  title    = "wave: Methods for Estimating Waning Vaccine-Induced Immunity",
+  author   = person("First", "Last"),
+  year     = format(Sys.Date(), "%Y"),
+  note     = paste("R package version", packageVersion("wave")),
+  url      = "https://github.com/placeholder/wave"
+)

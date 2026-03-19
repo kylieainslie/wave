@@ -1,0 +1,55 @@
+url: https://placeholder.github.io/wave
+
+template:
+  bootstrap: 5
+
+home:
+  title: "wave — Waning Vaccine-Induced Immunity"
+  description: >
+    Methods for estimating waning vaccine-induced immunity and vaccine
+    effectiveness using survival models, epidemic models, and simulation.
+
+navbar:
+  structure:
+    left:  [intro, reference, articles, news]
+    right: [github]
+  components:
+    github:
+      icon: fab fa-github fa-lg
+      href: https://github.com/placeholder/wave
+
+reference:
+  - title: "Estimation"
+    desc: "Functions for estimating waning VE from observed data."
+    contents:
+      - estimate_waning
+      - fit_timevarying_ve
+  - title: "Simulation"
+    desc: "Functions for simulating waning immunity under specified mechanisms."
+    contents:
+      - simulate_waning
+
+articles:
+  - title: "Getting started"
+    navbar: ~
+    contents:
+      - wave
+
+  - title: "Methods"
+    desc: "Methodological approaches to estimating waning immunity."
+    contents:
+      - survival-models-for-waning
+      - transmission-models-for-waning
+      - simulation-framework
+
+  - title: "Background"
+    desc: "Conceptual and biological foundations."
+    contents:
+      - estimands-and-identifiability
+      - immune-kinetics-and-correlates
+      - annotated-bibliography
+
+news:
+  releases:
+  - text: "Development version"
+    href: news/index.html

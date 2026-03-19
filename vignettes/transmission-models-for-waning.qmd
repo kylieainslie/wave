@@ -1,0 +1,78 @@
+---
+title: "Transmission Models for Waning"
+author: ""
+date: last-modified
+format:
+  html:
+    toc: true
+    toc-depth: 3
+vignette: >
+  %\VignetteIndexEntry{Transmission Models for Waning}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Overview
+
+Transmission models link population-level surveillance data to underlying
+waning immunity parameters via an explicit model of epidemic dynamics.
+This vignette reviews renewal-equation and compartmental approaches to
+inferring waning from aggregate data.
+
+---
+
+## Why transmission models?
+
+### When individual-level data are unavailable
+
+### Epidemic feedback and the limits of cohort methods
+
+### Joint estimation of transmission and immunity parameters
+
+---
+
+## Renewal equation approaches
+
+### The generation-time framework
+
+### Incorporating vaccine-induced immunity
+
+### Time-varying effective reproduction number
+
+---
+
+## Compartmental models
+
+### SIRS and SEIRV extensions
+
+### Waning as a flow between immune classes
+
+### Stratification by vaccination status and dose
+
+---
+
+## Bayesian inference from surveillance data
+
+### Likelihood specification for case count data
+
+### Prior distributions for waning parameters
+
+### Stan / MCMC implementation overview
+
+---
+
+## Challenges and limitations
+
+### Confounding by non-pharmaceutical interventions
+
+### Variant emergence and immune escape
+
+### Aggregation bias and spatial heterogeneity
+
+---
+
+## Connection to survival methods
+
+### Reconciling individual-level and population-level estimates
+
+### When do the two approaches agree?

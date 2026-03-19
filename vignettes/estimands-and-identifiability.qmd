@@ -1,0 +1,78 @@
+---
+title: "Estimands and Identifiability"
+author: ""
+date: last-modified
+format:
+  html:
+    toc: true
+    toc-depth: 3
+vignette: >
+  %\VignetteIndexEntry{Estimands and Identifiability}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Overview
+
+Estimating waning vaccine effectiveness requires careful specification of
+the target estimand and an assessment of whether it is identified from the
+available data under plausible assumptions. This vignette discusses the
+choice of estimand, identifiability conditions, and common sources of bias.
+
+---
+
+## Defining the estimand
+
+### Vaccine effectiveness against infection
+
+### Vaccine effectiveness against severe disease
+
+### Absolute vs. relative measures
+
+### Marginal vs. conditional estimands
+
+---
+
+## Waning as a time-varying quantity
+
+### Time since vaccination vs. calendar time
+
+### Individual vs. population-level waning
+
+### Heterogeneity in waning trajectories
+
+---
+
+## Identifiability
+
+### Non-parametric identification in ideal data
+
+### Required assumptions in observational settings
+
+### The role of unvaccinated comparators
+
+---
+
+## Depletion of susceptibles
+
+### Mechanism and intuition
+
+### Implications for naive VE estimates over time
+
+### Approaches to adjustment
+
+---
+
+## Interpretation challenges
+
+### Waning protection vs. changing variant landscape
+
+### Frailty and unmeasured heterogeneity
+
+### Multiple doses and hybrid immunity
+
+---
+
+## Summary of key assumptions
+
+<!-- Table of assumptions, their plausibility, and testability -->

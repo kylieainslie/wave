@@ -1,0 +1,256 @@
+---
+title: "Annotated Bibliography: Methods for Estimating Waning Vaccine-Induced Immunity"
+author: ""
+date: last-modified
+format:
+  html:
+    toc: true
+    toc-depth: 3
+vignette: >
+  %\VignetteIndexEntry{Annotated Bibliography}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+This document summarizes methodological literature on estimating **waning vaccine
+effectiveness (VE)** or **waning vaccine-induced immunity**.
+
+The focus is on studies that propose or evaluate:
+
+- survival-analysis estimators for VE(t)
+- causal inference approaches
+- parametric statistical models
+- Bayesian epidemic models
+- immune kinetics models
+
+---
+
+## Quick comparison of methods
+
+| Paper | Data type | Estimand | Waning parameterization | Statistical framework |
+|---|---|---|---|---|
+| Durham et al. 1998 | Vaccine trial | VE(t) | Nonparametric smooth | Hazard ratio smoothing |
+| Durham et al. 1999 | Vaccine trial | VE(t) | Smoothed function | Cox model smoothing |
+| Kanaan & Farrington 2002 | Vaccine trial | VE(t) | Parametric waning | Mixture / deterioration models |
+| Lin et al. 2021 | Trial with crossover | VE(t) | Flexible | Semiparametric survival |
+| Tsiatis & Davidian 2022 | Vaccine trial | VE(t) | Flexible | Potential outcomes framework |
+| Nikas et al. 2023 | Simulated epidemics | VE(t) | Piecewise time-varying | Cox with time interactions |
+| Murayama et al. 2023 | Surveillance data | Population VE(t) | Parametric waning | Bayesian inference |
+| Chen et al. 2025 | Surveillance + vaccination | VE(t) | Exponential decay | Transmission model |
+| Janvin & Stensrud 2025 | Conceptual framework | Causal waning | Not parametric | Causal inference |
+| Uwamino et al. 2023 | Immune kinetics data | Antibody decay | Parametric decay | Mechanistic model |
+
+---
+
+## 1. Survival analysis methods for time-varying VE
+
+### Durham DP, Halloran ME, Longini IM. 1998
+**Estimation of vaccine efficacy in the presence of waning: application to cholera vaccines.**
+
+**Data:** Randomized vaccine trial.
+
+**Method:** Nonparametric estimation of VE(t) using smoothed hazard ratios.
+
+**Estimand:** Time-varying vaccine efficacy: VE(t) = 1 − HR(t)
+
+**Key contribution:** Introduces a hazard-based estimator of VE(t) that avoids
+assuming constant efficacy.
+
+**Importance:** Foundational paper establishing survival-analysis approaches to
+waning VE.
+
+---
+
+### Durham DP, Halloran ME, Longini IM. 1999
+**Comparison of two smoothing methods for exploring waning vaccine efficacy.**
+
+**Method:** Comparison of two approaches to estimate VE(t):
+
+- kernel smoothing
+- smoothed Cox hazard estimates
+
+**Key contribution:** Shows that estimates of waning depend strongly on smoothing
+assumptions.
+
+**Relevance:** Highlights sensitivity of VE(t) inference to modelling choices.
+
+---
+
+### Nikas A, Ahmed S, Zarnitsyna V. 2023
+**Estimating Waning of Vaccine Effectiveness: A Simulation Study.**
+
+**Data:** Simulated epidemics generated using an agent-based model.
+
+**Methods compared:**
+
+- Cox models with time–vaccine interaction
+- scaled Schoenfeld residuals
+- time stratification approaches
+
+**Key result:** Cox models with time interaction terms perform best for estimating
+waning magnitude.
+
+**Relevance:** Practical guidance for observational cohort studies.
+
+---
+
+## 2. Parametric statistical models of waning
+
+### Kanaan MN, Farrington CP. 2002
+**Estimation of waning vaccine efficacy.**
+
+**Method:** Two competing models:
+
+1. Selection model
+2. Deterioration model
+
+**Key insight:** Observed waning can arise from heterogeneity in protection
+duration or true decay of vaccine protection.
+
+**Contribution:** Distinguishes population-level selection effects from
+biological waning.
+
+---
+
+## 3. Methods for trials with crossover or changing vaccination status
+
+### Lin DY, Zeng D, Gilbert PB. 2021
+**Evaluating the Long-Term Efficacy of COVID-19 Vaccines.**
+
+**Problem:** Participants cross from placebo to vaccine after early efficacy results.
+
+**Method:** Semiparametric estimator accounting for staggered enrollment,
+crossover vaccination, and time-varying VE.
+
+**Contribution:** Allows recovery of placebo-controlled VE(t) despite crossover.
+
+---
+
+### Tsiatis AA, Davidian M. 2022
+**Estimating vaccine efficacy over time after a randomized study is unblinded.**
+
+**Framework:** Potential outcomes causal inference.
+
+**Key contribution:** Formal definition of durability estimands under trial
+unblinding.
+
+**Importance:** Clarifies interpretation of VE(t) in modern vaccine trials.
+
+---
+
+### Follmann D et al. 2021
+**Assessing durability of vaccine effect following blinded crossover.**
+
+**Idea:** Use newly vaccinated crossover participants to reconstruct placebo risk.
+
+**Contribution:** Practical approach to estimating long-term vaccine protection.
+
+---
+
+## 4. Bayesian and mathematical models using population data
+
+These models estimate waning using aggregate epidemic data.
+
+### Murayama H, Endo A, Yoneoka D. 2023
+**Estimation of waning vaccine effectiveness from population-level surveillance
+data in multi-variant epidemics.**
+
+**Data:** Population surveillance: infections, vaccination coverage, variants.
+
+**Method:** Bayesian hierarchical model estimating VE, waning rate, and
+variant-specific protection.
+
+**Importance:** Allows inference without individual-level cohort data.
+
+---
+
+### Chen LL et al. 2025
+**Estimating the Waning Effectiveness of COVID-19 Vaccines Against Omicron BA.2
+in Hong Kong.**
+
+**Model:** Renewal-process epidemic model.
+
+**Waning parameterization:** Exponential decay of protection.
+
+**Inference:** Bayesian MCMC.
+
+**Contribution:** Joint estimation of VE, waning rate, and transmission dynamics.
+
+---
+
+## 5. Conceptual and causal interpretations of waning
+
+### Janvin M, Stensrud MJ. 2025
+**Quantification of Vaccine Waning as a Challenge Effect.**
+
+**Framework:** Causal inference.
+
+**Key insight:** Apparent waning may arise due to changing exposure risk or
+depletion of susceptibles.
+
+**Contribution:** Provides identifiability conditions and bounds for waning.
+
+---
+
+## 6. Immune kinetics models
+
+These estimate waning of immune markers rather than VE directly.
+
+### Uwamino Y et al. 2023
+**Estimating immunity with mathematical models for SARS-CoV-2 vaccination.**
+
+**Data:** Longitudinal antibody titres.
+
+**Model:** Two-compartment immune kinetics model.
+
+**Output:** Decay rate of vaccine-induced antibodies.
+
+---
+
+### Clairon Q et al. 2023
+**Modeling the kinetics of neutralizing antibodies after vaccination.**
+
+**Model:** Mechanistic model of IgG antibodies and neutralization capacity.
+
+**Contribution:** Parameterizes immune decay following vaccination or boosting.
+
+---
+
+## Key methodological challenges
+
+Across this literature, several recurring issues arise:
+
+**Depletion of susceptibles:** Individuals at highest risk may become infected
+early, creating apparent waning in naive VE estimates.
+
+**Time-varying exposure:** Changing epidemic conditions can bias VE(t) estimates
+even when individual protection is stable.
+
+**Selection effects:** Heterogeneity in immune response duration can mimic
+biological waning at the population level.
+
+**Data limitations:** Different modelling strategies depend on available data:
+
+| Data structure | Typical methods |
+|---|---|
+| Vaccine trials | survival models |
+| Observational cohorts | Cox models |
+| Surveillance data | Bayesian transmission models |
+| Immunological data | immune kinetics models |
+
+---
+
+## Core papers to start with
+
+Recommended foundational reading:
+
+1. Durham et al. 1998
+2. Durham et al. 1999
+3. Kanaan & Farrington 2002
+4. Lin et al. 2021
+5. Nikas et al. 2023
+6. Murayama et al. 2023
+7. Janvin & Stensrud 2025
+
+Together these papers cover the main methodological approaches used to estimate
+waning vaccine protection.

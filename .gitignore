@@ -1,0 +1,27 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rcheck/
+*.tar.gz
+*.tgz
+
+# roxygen
+man/*.Rd
+
+# pkgdown
+docs/
+
+# testthat snapshots (opt-in to version)
+tests/testthat/_snaps/
+
+# macOS
+.DS_Store
+
+# Quarto
+/.quarto/
+*_files/
+*_cache/
+
+# misc
+Thumbs.db

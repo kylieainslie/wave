@@ -1,0 +1,70 @@
+---
+title: "Immune Kinetics and Correlates of Protection"
+author: ""
+date: last-modified
+format:
+  html:
+    toc: true
+    toc-depth: 3
+vignette: >
+  %\VignetteIndexEntry{Immune Kinetics and Correlates of Protection}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Overview
+
+Understanding how immune markers (antibody titres, cellular responses)
+wane over time, and how they map to clinical protection, motivates and
+constrains statistical models of waning VE. This vignette reviews
+relevant immune-kinetics literature and its implications for estimation.
+
+---
+
+## Antibody waning
+
+### Post-vaccination kinetics: peak, plateau, and decay
+
+### Parametric models for antibody titre trajectories
+
+### Individual heterogeneity and population distributions
+
+---
+
+## Correlates of protection
+
+### Definition: surrogate vs. mechanistic correlates
+
+### Binding antibody titres as correlates
+
+### Neutralising antibody titres
+
+### T-cell and memory B-cell responses
+
+---
+
+## Mapping immune markers to VE
+
+### Logistic and threshold models
+
+### Quantitative mechanistic frameworks (e.g. Khoury et al.)
+
+### Limitations of cross-study comparisons
+
+---
+
+## Implications for waning estimation
+
+### Anchoring statistical waning models in biology
+
+### Using immune-marker data as auxiliary information
+
+### Joint modelling of markers and outcomes
+
+---
+
+## Immune escape and variant-specific considerations
+
+### Antigenic distance and titre shifts
+
+### Implications for waning vs. escape decomposition

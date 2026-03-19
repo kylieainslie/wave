@@ -1,0 +1,102 @@
+---
+title: "Simulation Framework"
+author: ""
+date: last-modified
+format:
+  html:
+    toc: true
+    toc-depth: 3
+vignette: >
+  %\VignetteIndexEntry{Simulation Framework}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Overview
+
+Simulation studies are the primary tool for evaluating estimator
+performance under controlled and realistic data-generating mechanisms.
+This vignette describes the planned simulation framework in `wave`,
+including data-generating mechanisms, performance metrics, and the
+candidate estimators to be compared.
+
+---
+
+## Goals of the simulation study
+
+### Primary objectives
+
+- Evaluate bias and variance of survival-based waning estimators
+- Assess robustness to depletion-of-susceptibles bias
+- Compare performance across data-generating mechanisms
+
+### Secondary objectives
+
+- Characterise coverage of confidence intervals
+- Identify settings where transmission-model methods outperform
+  cohort-based approaches
+
+---
+
+## Data-generating mechanisms
+
+### Individual-level simulation
+
+#### Vaccination timing
+
+#### Baseline hazard
+
+#### Waning VE trajectories
+
+- Exponential decay
+- Power-law decay
+- Plateau followed by decline
+
+### Sources of bias
+
+#### Depletion of susceptibles (unmeasured frailty)
+
+#### Healthy-vaccinee effect
+
+#### Time-varying confounding
+
+---
+
+## Candidate estimators
+
+| Estimator | Description |
+|-----------|-------------|
+| Naive Cox | Time since vaccination without correction |
+| Spline Cox | Penalised spline for VE(t) |
+| Weighted Cox | IPW adjustment for confounding |
+| Parametric | Assumed waning functional form |
+| Transmission model | Renewal-equation based |
+
+---
+
+## Performance metrics
+
+### Bias and relative bias
+
+### Mean squared error
+
+### Confidence interval coverage
+
+### Estimation of waning rate parameter
+
+---
+
+## Implementation in `wave`
+
+```{r}
+#| eval: false
+# sim_data <- simulate_waning(
+#   n            = 5000,
+#   waning_model = "exponential",
+#   ve_initial   = 0.85,
+#   waning_rate  = 0.005,
+#   seed         = 42
+# )
+```
+
+<!-- Expand once simulate_waning() is implemented -->

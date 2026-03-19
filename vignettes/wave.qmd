@@ -1,0 +1,84 @@
+---
+title: "Introduction to wave"
+author: ""
+date: last-modified
+format:
+  html:
+    toc: true
+    toc-depth: 3
+vignette: >
+  %\VignetteIndexEntry{Introduction to wave}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Overview
+
+`wave` is an R package for methodological research on estimating waning
+vaccine-induced immunity and vaccine effectiveness (VE). It provides a
+unified interface for survival-based estimators, transmission-model-based
+methods, simulation tools, and supporting utilities.
+
+This vignette gives a brief orientation to the package, its motivation,
+and planned functionality.
+
+## Motivation
+
+Vaccine protection wanes over time for most pathogens and vaccine types.
+Accurately characterising the rate and shape of waning is essential for:
+
+- informing booster dose timing and prioritisation
+- updating dynamic transmission models used for policy
+- understanding the biological basis of immunological memory
+
+Despite its importance, estimation of waning VE from observational data
+is methodologically demanding. This package collects principled approaches
+to that estimation problem.
+
+## Research scope
+
+The package addresses three broad methodological themes:
+
+1. **Survival methods** — Cox-based and parametric approaches to
+   time-varying VE estimation from individual-level cohort or
+   test-negative design data.
+
+2. **Transmission models** — Renewal-equation and compartmental model
+   approaches that estimate waning from population-level surveillance
+   data, accounting for epidemic dynamics.
+
+3. **Simulation** — Flexible data-generating mechanisms for benchmarking
+   estimators under realistic and challenging scenarios.
+
+## Planned functionality
+
+```{r}
+#| echo: false
+#| message: false
+# library(wave)  # uncomment once package has content
+```
+
+The following functions are planned:
+
+| Function | Purpose |
+|----------|---------|
+| `estimate_waning()` | Unified estimation interface |
+| `fit_timevarying_ve()` | Survival model with time-varying VE |
+| `simulate_waning()` | Simulate individual-level waning data |
+
+## Package structure
+
+- `R/` — exported functions
+- `vignettes/` — methodological write-ups
+- `dev/` — notes, prototypes, and scratch work (not shipped)
+
+## Next steps
+
+See the other vignettes for detailed methodological discussions:
+
+- [Estimands and identifiability](estimands-and-identifiability.html)
+- [Survival models for waning](survival-models-for-waning.html)
+- [Transmission models for waning](transmission-models-for-waning.html)
+- [Immune kinetics and correlates](immune-kinetics-and-correlates.html)
+- [Simulation framework](simulation-framework.html)
+- [Annotated bibliography](annotated-bibliography.html)
