@@ -34,7 +34,8 @@ The focus is on studies that propose or evaluate:
 | Kanaan & Farrington 2002 | Vaccine trial | VE(t) | Parametric waning | Mixture / deterioration models |
 | Lin et al. 2021 | Trial with crossover | VE(t) | Flexible | Semiparametric survival |
 | Tsiatis & Davidian 2022 | Vaccine trial | VE(t) | Flexible | Potential outcomes framework |
-| Nikas et al. 2023 | Simulated epidemics | VE(t) | Piecewise time-varying | Cox with time interactions |
+| Nikas et al. 2023a | Simulated epidemics | VE(t) | Piecewise time-varying | Cox with time interactions |
+| Nikas et al. 2023b | Simulation / mathematical | mVE bias | Heterogeneity decomposition | Mathematical analysis |
 | Murayama et al. 2023 | Surveillance data | Population VE(t) | Parametric waning | Bayesian inference |
 | Chen et al. 2025 | Surveillance + vaccination | VE(t) | Exponential decay | Transmission model |
 | Janvin & Stensrud 2025 | Conceptual framework | Causal waning | Not parametric | Causal inference |
@@ -76,8 +77,9 @@ assumptions.
 
 ---
 
-### Nikas A, Ahmed S, Zarnitsyna V. 2023
+### Nikas A, Ahmed H, Zarnitsyna VI. 2023a
 **Estimating Waning of Vaccine Effectiveness: A Simulation Study.**
+*Clinical Infectious Diseases* (2023)
 
 **Data:** Simulated epidemics generated using an agent-based model.
 
@@ -90,11 +92,53 @@ assumptions.
 **Key result:** Cox models with time interaction terms perform best for estimating
 waning magnitude.
 
-**Relevance:** Practical guidance for observational cohort studies.
+**Relevance:** Practical guidance for observational cohort studies. See also
+Nikas et al. 2023b (below) from the same group, which addresses the
+heterogeneity bias that underlies these estimation challenges.
 
 ---
 
-## 2. Parametric statistical models of waning
+## 2. Heterogeneity, frailty, and bias in VE estimation
+
+### Nikas A, Ahmed H, Zarnitsyna VI. 2023b
+**Competing Heterogeneities in Vaccine Effectiveness Estimation.**
+*Vaccines* 2023;11(8):1312. <https://doi.org/10.3390/vaccines11081312>
+Preprint: arXiv:2305.01737
+
+**Data:** Simulation study with mathematical analysis.
+
+**Key finding:** Two distinct sources of population heterogeneity have
+*opposing* effects on measured VE (mVE):
+
+- **Heterogeneity in underlying susceptibility** (frailty) — high-risk
+  unvaccinated individuals are infected first, depleting the susceptible
+  pool and making the vaccinated group look relatively worse over time.
+  This *accelerates* apparent waning.
+- **Heterogeneity in vaccine response** — individuals with weak vaccine
+  responses are infected first among the vaccinated, leaving a
+  progressively more protected vaccinated cohort. This *decelerates*
+  apparent waning.
+
+When susceptibility heterogeneity dominates (the more epidemiologically
+common scenario), mVE underestimates true protection and overestimates
+the rate of waning. The authors conclude that mVE is more likely to
+underestimate than overestimate true protection.
+
+**Keywords (from paper):** frailty, survival analysis, vaccine
+effectiveness, heterogeneity — confirming the authors frame this
+explicitly as a frailty problem.
+
+**Gap this paper leaves open:** The paper diagnoses and quantifies the
+bias but does not propose a corrective estimator. It stops short of
+implementing a frailty survival model that would adjust for susceptibility
+heterogeneity. This is precisely the methodological step `wave` addresses:
+frailty models as a principled solution to the bias Nikas et al. identify.
+
+**Positioning for your project:** Cite as evidence that the heterogeneity
+problem is well-recognised in the literature, then position the frailty
+survival model as the solution this paper calls for but does not provide.
+
+---
 
 ### Kanaan MN, Farrington CP. 2002
 **Estimation of waning vaccine efficacy.**
@@ -248,9 +292,13 @@ Recommended foundational reading:
 2. Durham et al. 1999
 3. Kanaan & Farrington 2002
 4. Lin et al. 2021
-5. Nikas et al. 2023
-6. Murayama et al. 2023
-7. Janvin & Stensrud 2025
+5. Nikas et al. 2023a — simulation study (Cox model performance)
+6. Nikas et al. 2023b — competing heterogeneities (frailty bias)
+7. Murayama et al. 2023
+8. Janvin & Stensrud 2025
 
 Together these papers cover the main methodological approaches used to estimate
-waning vaccine protection.
+waning vaccine protection. The two Nikas et al. papers are particularly
+relevant to this project: 2023a establishes Cox-based estimation as the
+practical benchmark, and 2023b identifies frailty bias as the central
+unsolved problem — the gap `wave` is designed to fill.
